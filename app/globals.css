@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+@theme {
+  --color-ink: #0a2463;
+  --color-ink-soft: #4a587d;
+  --color-gold: #d4af37;
+  --color-gold-pale: #fbf4dc;
+  --color-page: #f4f6fb;
+  --color-line: #d9dfec;
+  --color-good: #14703f;
+  --color-good-pale: #e4f4ea;
+  --color-bad: #b3261e;
+  --color-bad-pale: #fcebea;
+}
+
+html { color-scheme: light; }
+body { background: var(--color-page); color: var(--color-ink); overflow-wrap: break-word; }
+button, select, a { touch-action: manipulation; }
+button:not(:disabled), select { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+.math-inline { white-space: nowrap; }
+.math-inline .katex { font-size: 1.08em; }
+/* long formulas scroll inside their own box, never the page */
+.scroll-x { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
